@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Visit {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  dni       String
+  empresa   String
+  destino   String
+  persona   String
+  motivo    String
+  entrada   String
+  salida    String?
+  estado    String
+  obs       String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PendingVisit {
+  id      Int    @id @default(autoincrement())
+  nombre  String
+  empresa String
+  destino String
+  fecha   String
+  motivo  String
+}
+
+model Room {
+  id        Int     @id @default(autoincrement())
+  nombre    String  @unique
+  piso      String
+  capacidad Int
+  estado    String
+  ocupante  String?
+  hora      String?
+  desc      String  @db.Text
+}
+
+model Booking {
+  id         Int      @id @default(autoincrement())
+  sala       String
+  org        String
+  fecha      String
+  inicio     String
+  fin        String
+  asistentes Int
+  estado     String
+  desc       String   @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Space {
+  id        Int    @id @default(autoincrement())
+  nombre    String
+  tipo      String
+  piso      String
+  capacidad Int
+  ocupacion Int
+  estado    String
+}
+
+model Activity {
+  id        Int      @id @default(autoincrement())
+  fecha     String
+  tipo      String
+  desc      String   @db.Text
+  user      String
+  createdAt DateTime @default(now())
+}
